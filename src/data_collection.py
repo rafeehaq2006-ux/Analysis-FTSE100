@@ -22,4 +22,9 @@ ftse["Rolling_Volatility"] = (
     ftse["Daily_Return"].rolling(window=20).std()
 )
 
-print(ftse[["Date", "Daily_Return", "Rolling_Volatility"]].tail(25))
+highest_volatility = ftse.nlargest(10, "Rolling_Volatility")
+
+ftse_2016 = ftse[(ftse["Date"] >= "2016-01-01") & (ftse["Date"] <= "2016-12-31")]
+
+
+
