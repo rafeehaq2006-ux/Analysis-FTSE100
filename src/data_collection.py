@@ -15,5 +15,11 @@ ftse = ftse.sort_values("Date").reset_index(drop=True)
 
 ftse["Daily_Return"] = ftse["Price"].pct_change() * 100
  
+largest_gains = ftse.nlargest(10, "Daily_Return")
+largest_losses = ftse.nsmallest(10, "Daily_Return")
 
-print(ftse["Daily_Return"].describe())
+ftse["Rolling_Volatility"] = (
+    ftse["Daily_Return"].rolling(window=20).std()
+)
+
+print(ftse[["Date", "Daily_Return", "Rolling_Volatility"]].tail(25))

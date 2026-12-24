@@ -1,0 +1,17 @@
+import matplotlib.pyplot as plt
+import matplotlib.dates as mdates
+import pandas as pd
+from data_collection import ftse
+
+plt.figure(figsize=(12, 6))
+
+plt.plot(ftse["Date"], ftse["Rolling_Volatility"])
+
+plt.title("FTSE 100 20-Day Rolling Volatility (2010–2020)")
+plt.xlabel("Date")
+plt.ylabel("Rolling Standard Deviation (%)")
+
+plt.gca().xaxis.set_major_locator(mdates.YearLocator(1))
+plt.gca().xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
+
+plt.show()
