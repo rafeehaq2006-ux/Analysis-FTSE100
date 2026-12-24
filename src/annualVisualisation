@@ -1,0 +1,23 @@
+import matplotlib.pyplot as plt
+import matplotlib.dates as mdates
+import pandas as pd
+from data_collection import annual_prices
+
+plt.figure(figsize=(12, 6))
+
+plt.bar(
+    annual_prices.index,
+    annual_prices["Annual_Return"]
+)
+
+plt.axhline(0, color="black", linewidth=0.8)
+
+plt.title("FTSE 100 Annual Returns (2011–2020)")
+plt.xlabel("Year")
+plt.ylabel("Annual Return (%)")
+plt.grid(axis="y")
+
+plt.xticks(annual_prices.index)
+
+plt.tight_layout()
+plt.show()

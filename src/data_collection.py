@@ -26,5 +26,33 @@ highest_volatility = ftse.nlargest(10, "Rolling_Volatility")
 
 ftse_2016 = ftse[(ftse["Date"] >= "2016-01-01") & (ftse["Date"] <= "2016-12-31")]
 
+before_brexit = ftse[
+    (ftse["Date"] >= "2016-05-01") &
+    (ftse["Date"] <= "2016-06-22")
+]
 
+immediate_after = ftse[
+    (ftse["Date"] >= "2016-06-24") &
+    (ftse["Date"] <= "2016-07-22")
+]
 
+later_after = ftse[
+    (ftse["Date"] >= "2016-07-25") &
+    (ftse["Date"] <= "2016-08-22")
+]
+
+ftse["Year"] = ftse["Date"].dt.year
+annual_prices = ftse.groupby("Year")["Price"].agg(["first", "last"])
+
+annual_prices["Annual_Return"] = (
+    annual_prices["last"].pct_change() *100
+)
+
+best_year = annual_prices["Annual_Return"].idxmax()
+worst_year = annual_prices["Annual_Return"].idxmin()
+
+print("Best performing year:", best_year)
+print("Best annual return:", annual_prices.loc[best_year, "Annual_Return"])
+
+print("Worst performing year:", worst_year)
+print("Worst annual return:", annual_prices.loc[worst_year, "Annual_Return"])
