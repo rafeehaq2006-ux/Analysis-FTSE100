@@ -14,5 +14,6 @@ for column in price_columns:
 ftse = ftse.sort_values("Date").reset_index(drop=True)
 
 ftse["Daily_Return"] = ftse["Price"].pct_change() * 100
+ 
 
 print(ftse["Daily_Return"].describe())
